@@ -22,12 +22,23 @@ window.DETAILS = {
 
   mapEmbed: "",     // Google Maps > Share > Embed a map: paste only the link inside src="..."
 
+  // A file name starting with "example-" is not your own work (for example an AI picture),
+  // so the website labels it "Example design". Replace it with a real photo under another name.
   photos: {
-    logo: "", hero: "", about: "",
-    stairs: "", railing: "", gate: "", roof: "", porch: "", shutter: "", solar: "", custom: ""
+    logo: "",
+    hero: "images/example-hero.webp",
+    about: "",
+    stairs: "images/example-stairs.webp",
+    railing: "images/example-railing.webp",
+    gate: "images/example-gate.webp",
+    roof: "",
+    porch: "images/example-porch.webp",
+    shutter: "",
+    solar: "images/example-solar.webp",
+    custom: ""
   },
 
-  // Finished work. group must be: "Home renovation", "New house" or "Shops and buildings"
+  // Your own finished work only, never example pictures. group must be: "Home renovation", "New house" or "Shops and buildings"
   // { photo: "images/work1.jpg", group: "New house", type: "Main gate", place: "Manjeri", material: "Mild steel" },
   work: [],
 

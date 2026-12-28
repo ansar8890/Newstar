@@ -8,7 +8,12 @@
   /* Photos, or a labelled drawing where one is missing */
   function fill(box, src, alt, key, want, eager) {
     box.replaceChildren();
-    if (src) return box.append(img(src, alt, eager));
+    if (src) {
+      const example = /(^|\/)example-/.test(src);
+      box.append(img(src, example ? alt.replace(/^(.*?)( by| from)? New Star.*$/, 'Example design: $1') : alt, eager));
+      if (example) box.append(el('span', 'Example design', 'eg'));
+      return;
+    }
     box.innerHTML = DRAW[key];
     if (D.draft && want) box.append(need('photo of ' + want));
   }
