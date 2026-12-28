@@ -43,6 +43,17 @@ header .btn{min-height:48px;padding:10px 18px;white-space:nowrap}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:end;overflow:hidden}
 .hero .say{align-self:center;padding:56px 24px 56px max(5vw,18px,50vw - 620px);display:grid;gap:22px}
 .hero .say p{font-size:21px;color:#E3D8F0}
+.hero h1{font-size:min(3.2vw,52px);line-height:1.05;white-space:nowrap}
+.hero h1 b{display:block;font-size:min(7.4vw,120px);font-weight:900;line-height:.95;letter-spacing:-.035em}
+.run{overflow:hidden;display:flex;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 92%,transparent)}
+.run ul{display:flex;flex:none;list-style:none;margin:0;padding:0}
+.run a{display:flex;align-items:center;min-height:48px;padding:0 14px;color:#fff;font-weight:600;font-size:19px;white-space:nowrap;text-decoration:underline;text-decoration-color:var(--a);text-decoration-thickness:2px;text-underline-offset:6px}
+.run a:hover{color:var(--a)}.run a:focus-visible{outline-offset:-4px}
+.cards li{scroll-margin:96px 0 110px}
+.cards li.found .pic{outline:5px solid var(--a);outline-offset:3px}
+.float{position:fixed;right:max(24px,env(safe-area-inset-right,0px));bottom:max(24px,env(safe-area-inset-bottom,0px));z-index:25;min-height:60px;padding:14px 28px;font-size:19px;border-color:#fff;box-shadow:0 6px 20px #210a3859}
+.float:hover{border-color:#fff}
+.float.off{visibility:hidden;opacity:0;transform:translateY(12px)}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 .pic{position:relative;overflow:hidden}
 .pic>img,.pic>svg{width:100%;height:100%;object-fit:cover}
@@ -141,7 +152,7 @@ textarea{min-height:104px;resize:vertical}
 .place{background:var(--d);color:#fff;border-radius:8px;padding:clamp(24px,3vw,40px);display:grid;gap:20px}
 .place address{font-style:normal;font-size:20px}
 .place iframe{border:0;width:100%;aspect-ratio:4/3;border-radius:6px}
-footer.dark{padding-bottom:40px}
+footer.dark{padding-bottom:110px}
 .foot{display:grid;grid-template-columns:2fr 1fr 2fr;gap:36px}
 .foot a{color:#fff;display:inline-block;padding:7px 0;overflow-wrap:anywhere}
 .foot .logo small{color:#D3C4E4}
@@ -173,6 +184,7 @@ html:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:900px){
  .hero{grid-template-columns:minmax(0,1fr)}
+ .hero h1{font-size:min(9.200vw,64px)}.hero h1 b{font-size:min(20vw,140px)}
  .hero .say{padding:44px max(5vw,18px) 28px}
  .two,.quote .two,.contact .two{grid-template-columns:minmax(0,1fr)}
  .quote .side{position:static}
@@ -181,7 +193,7 @@ html:has(dialog[open]){overflow:hidden}
  .steps li{border-left:0;border-top:6px solid var(--p);padding:16px 0 26px 20px}
 }
 @media(max-width:640px){
- header .btn.go{display:none}
+ .float{display:none}
  .hero .tag{display:none}
  .acts .btn{flex:1 1 100%}
  .cards{grid-template-columns:minmax(0,1fr);gap:26px}
@@ -201,6 +213,8 @@ html:has(dialog[open]){overflow:hidden}
  footer.dark{padding-bottom:110px}
  .quote{padding-top:36px}.quote .two{gap:20px}.quote .side p+p{display:none}
 }
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.btn,.tag,nav a{transition:background-color .15s}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.btn,.tag,nav a{transition:background-color .15s}.float{transition:background-color .15s,opacity .2s,transform .2s,visibility .2s}
+ .run ul{animation:run 32s linear infinite}.run:hover ul,.run:focus-within ul,.run.hold ul{animation-play-state:paused}@keyframes run{to{transform:translateX(-100%)}}}
 #done .btn.ghost{color:var(--p);border-color:var(--p)}#done .btn.ghost:hover{background:var(--lil)}
 #form :focus-visible,#done :focus-visible{outline-color:var(--p)}#done:focus{outline:0}
+@media(prefers-reduced-motion:reduce){.run{overflow-x:auto}.run ul+ul{display:none}}

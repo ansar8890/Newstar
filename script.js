@@ -129,6 +129,27 @@
     back(); $('w-' + a.dataset.pick).checked = true; mark('work', ''); save();
   });
 
+  /* Moving product line: a second copy keeps it moving without a gap. Touching it stops it so a product is easy to tap. */
+  const run = $('run'), copy = run.firstElementChild.cloneNode(true);
+  copy.setAttribute('aria-hidden', 'true'); copy.querySelectorAll('a').forEach(a => a.tabIndex = -1); run.append(copy);
+  let rest;
+  run.addEventListener('pointerdown', () => { run.classList.add('hold'); clearTimeout(rest); rest = setTimeout(() => run.classList.remove('hold'), 4000); });
+  run.onclick = e => {
+    const a = e.target.closest('a'); if (!a) return;
+    e.preventDefault();
+    const card = document.querySelector(a.getAttribute('href'));
+    card.scrollIntoView({ block: 'center' });
+    all('.found').forEach(c => c.classList.remove('found')); card.classList.add('found');
+    setTimeout(() => card.classList.remove('found'), 3000);
+    card.querySelector('a').focus({ preventScroll: true });
+  };
+
+  /* Floating button: hidden only while the banner button or the form is already on screen */
+  const seen = new Set(), watch = new IntersectionObserver(es => {
+    es.forEach(e => seen[e.isIntersecting ? 'add' : 'delete'](e.target)); $('float').classList.toggle('off', seen.size > 0);
+  }, { rootMargin: '-72px 0px 0px' });
+  watch.observe(document.querySelector('.hero .acts')); watch.observe($('quote'));
+
   /* Quotation form */
   const form = $('form'), KEY = 'newstar-quote';
   let spot = '';
