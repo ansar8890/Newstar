@@ -26,7 +26,6 @@
     const a = el('a', name, 'tag'); a.href = '#quote'; a.dataset.pick = key; a.style.left = x + '%'; a.style.top = y + '%';
     a.setAttribute('aria-label', name + ': get a quote'); $('hero').append(a);
   }
-  if (D.photos.logo) for (const a of all('[data-logo]')) a.replaceChildren(img(D.photos.logo, 'New Star Metal Fabrications', true));
 
   /* Details that are filled in, marked as needed, or hidden */
   for (const e of all('[data-need]')) {

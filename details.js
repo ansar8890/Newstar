@@ -25,7 +25,6 @@ window.DETAILS = {
   // A file name starting with "example-" is not your own work (for example an AI picture),
   // so the website labels it "Example design". Replace it with a real photo under another name.
   photos: {
-    logo: "",
     hero: "images/example-hero.webp",
     about: "",
     stairs: "images/example-stairs.webp",
