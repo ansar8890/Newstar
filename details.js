@@ -38,8 +38,40 @@ window.DETAILS = {
   },
 
   // More designs for a service. Tapping that service's picture opens them one by one.
-  // Use the same short names as in "photos" above, for example  gate: [ { photo: "...", name: "..." } ]
+  // Use the same short names as in "photos" above, for example  solar: [ { photo: "...", name: "..." } ]
   designs: {
+    stairs: [
+      { photo: "images/example-stairs.webp", name: "Outside stairs with side rails" },
+      { photo: "images/example-stairs-spiral.webp", name: "Spiral stairs" },
+      { photo: "images/example-stairs-glass.webp", name: "Wood steps with glass sides" },
+      { photo: "images/example-stairs-mesh.webp", name: "Outside stairs with mesh sides" },
+      { photo: "images/example-stairs-floating.webp", name: "Floating steps with thin cables" },
+      { photo: "images/example-stairs-bars.webp", name: "Outside stairs with long side bars" }
+    ],
+    railing: [
+      { photo: "images/example-railing.webp", name: "Upright bars with a light top rail" },
+      { photo: "images/example-railing-upright.webp", name: "Black upright bars" },
+      { photo: "images/example-railing-cable.webp", name: "Thin steel cables" },
+      { photo: "images/example-railing-pattern.webp", name: "Cut pattern panels" },
+      { photo: "images/example-railing-glass.webp", name: "Glass with steel posts" },
+      { photo: "images/example-railing-wood.webp", name: "Side bars, wood top rail" }
+    ],
+    gate: [
+      { photo: "images/example-gate.webp", name: "Wood finish and upright bars" },
+      { photo: "images/example-gate-wood.webp", name: "Full wood finish" },
+      { photo: "images/example-gate-pattern.webp", name: "Cut pattern with side gate" },
+      { photo: "images/example-gate-sliding.webp", name: "Sliding gate" },
+      { photo: "images/example-gate-panels.webp", name: "Four panels with upright bars" },
+      { photo: "images/example-gate-mesh.webp", name: "Mesh panels" }
+    ],
+    roof: [
+      { photo: "images/example-roof.webp", name: "Large shed, inside view" },
+      { photo: "images/example-roof-shed.webp", name: "Large shed with a sloped roof" },
+      { photo: "images/example-roof-curved.webp", name: "Curved roof" },
+      { photo: "images/example-roof-canopy.webp", name: "Roof in front of a building" },
+      { photo: "images/example-roof-terrace.webp", name: "Terrace roof with clear sheets" },
+      { photo: "images/example-roof-open.webp", name: "Shed with an open front" }
+    ],
     porch: [
       { photo: "images/example-porch-panel.webp", name: "Clear panel roof" },
       { photo: "images/example-porch-flat.webp", name: "Flat roof with wood finish ceiling" },
