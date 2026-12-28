@@ -35,7 +35,6 @@ window.DETAILS = {
     porch: "images/example-porch.webp",
     shutter: "images/example-shutter.webp",
     solar: "images/example-solar.webp",
-    plate: "images/example-plate.webp",
     custom: "images/example-custom.webp"
   },
 
