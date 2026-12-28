@@ -38,6 +38,18 @@ window.DETAILS = {
     custom: "images/example-custom.webp"
   },
 
+  // More designs for a service. Tapping that service's picture opens them one by one.
+  // Use the same short names as in "photos" above, for example  gate: [ { photo: "...", name: "..." } ]
+  designs: {
+    porch: [
+      { photo: "images/example-porch-panel.webp", name: "Clear panel roof" },
+      { photo: "images/example-porch-flat.webp", name: "Flat roof with wood finish ceiling" },
+      { photo: "images/example-porch-curved.webp", name: "Curved roof" },
+      { photo: "images/example-porch-sloped.webp", name: "Sloped sheet roof for two cars" },
+      { photo: "images/example-porch-slatted.webp", name: "Slatted roof" }
+    ]
+  },
+
   // Your own finished work only, never example pictures. group must be: "Home renovation", "New house" or "Shops and buildings"
   // { photo: "images/work1.jpg", group: "New house", type: "Main gate", place: "Manjeri", material: "Mild steel" },
   work: [],

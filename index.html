@@ -206,6 +206,16 @@
 
 <dialog id="big" aria-label="Photo details"><div class="pic" id="bigpic"></div><div class="info"><dl id="bigdl"></dl><button class="btn" id="close" type="button">Close</button></div></dialog>
 
+<dialog id="view" aria-labelledby="v-title">
+ <div class="vtop"><h2 id="v-title"></h2><button class="btn ghost" id="v-close" type="button">Close</button></div>
+ <div class="slides" id="v-slides" tabindex="0" aria-label="Designs, swipe or use the arrow keys"></div>
+ <div class="vbar">
+  <p id="v-say" aria-live="polite"><b id="v-name"></b><span id="v-count"></span></p>
+  <div><button class="btn ghost" id="v-prev" type="button">Previous</button><button class="btn ghost" id="v-next" type="button">Next</button></div>
+  <button class="btn" id="v-quote" type="button">Get a quote for this design</button>
+ </div>
+</dialog>
+
 <script src="details.js"></script>
 <script src="drawings.js"></script>
 <script src="script.js"></script>

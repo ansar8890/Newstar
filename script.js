@@ -83,6 +83,42 @@
     $('revs').append(...D.reviews.map(r => { const q = el('blockquote'); q.append(el('p', r.text), el('footer', [r.name, r.place].filter(Boolean).join(', '))); return q; }));
   }
 
+  /* Designs: tap a service picture to see them one by one */
+  const V = $('view'), slides = $('v-slides');
+  let list = [], at = 0, service = '';
+  const calm = matchMedia('(prefers-reduced-motion:reduce)');
+  function say() { $('v-name').textContent = list[at].name; $('v-count').textContent = `${at + 1} of ${list.length}`; }
+  function go(i, jump) {
+    at = (i + list.length) % list.length; say();
+    slides.scrollTo({ left: at * slides.clientWidth, behavior: jump || calm.matches ? 'instant' : 'smooth' });
+  }
+  function view(key, title) {
+    list = D.designs[key]; service = key;
+    $('v-title').textContent = title + ' designs';
+    slides.replaceChildren(...list.map((d, i) => { const s = el('div', '', 'pic'); fill(s, d.photo, d.name + ' from New Star', key, '', i < 2); s.onclick = () => go(at + 1); return s; }));
+    V.showModal(); go(0, true); $('v-next').focus({ preventScroll: true });
+  }
+  const ONE = { stairs: 'Staircase', railing: 'Railing', gate: 'Gate', roof: 'Truss roof', porch: 'Car porch', shutter: 'Rolling shutter', solar: 'Solar frame', custom: 'Custom work' };
+  for (const [key, ds] of Object.entries(D.designs || {})) {
+    const box = document.querySelector(`.cards [data-pic="${key}"]`); if (!box || !ds.length) continue;
+    const title = ONE[key], b = el('button', '', 'open');
+    b.type = 'button'; b.append(el('span', `See ${ds.length} designs`)); b.setAttribute('aria-label', `See ${ds.length} ${title.toLowerCase()} designs`);
+    b.onclick = () => view(key, title); box.append(b);
+  }
+  let settle;
+  slides.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(() => { if (!V.open) return; const i = Math.round(slides.scrollLeft / slides.clientWidth); if (i !== at && list[i]) { at = i; say(); } }, 120); });
+  addEventListener('resize', () => V.open && go(at, true));
+  $('v-prev').onclick = () => go(at - 1); $('v-next').onclick = () => go(at + 1);
+  $('v-close').onclick = () => V.close();
+  V.onclick = e => { if (e.target === V) V.close(); };
+  V.addEventListener('keydown', e => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (k) { e.preventDefault(); go(at + k); } });
+  $('v-quote').onclick = () => {
+    const title = $('v-title').textContent.replace(/ designs$/, ''), start = title + ' design I like: ', x = $('extra');
+    x.value = [start + list[at].name, ...x.value.split('\n').filter(l => l && !l.startsWith(start))].join('\n');
+    back(); $('w-' + service).checked = true; mark('work', ''); $('more').open = true; save();
+    V.close(); $('quote').scrollIntoView();
+  };
+
   /* Menu, and "Get a quote" links that select the work */
   const menu = o => { $('nav').classList.toggle('open', o); $('menu').setAttribute('aria-expanded', o); };
   $('menu').onclick = () => menu(!$('nav').classList.contains('open'));
