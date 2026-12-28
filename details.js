@@ -31,11 +31,12 @@ window.DETAILS = {
     stairs: "images/example-stairs.webp",
     railing: "images/example-railing.webp",
     gate: "images/example-gate.webp",
-    roof: "",
+    roof: "images/example-roof.webp",
     porch: "images/example-porch.webp",
-    shutter: "",
+    shutter: "images/example-shutter.webp",
     solar: "images/example-solar.webp",
-    custom: ""
+    plate: "images/example-plate.webp",
+    custom: "images/example-custom.webp"
   },
 
   // Your own finished work only, never example pictures. group must be: "Home renovation", "New house" or "Shops and buildings"
