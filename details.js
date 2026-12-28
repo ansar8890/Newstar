@@ -1,0 +1,39 @@
+/* YOUR DETAILS. This is the only file to edit for normal updates.
+   Put text between the quotes. Put photos in the "images" folder and write their names here,
+   for example  gate: "images/gate.jpg".
+   While draft is true, anything left empty shows an amber "Needed" tag.
+   Set draft to false before going live: empty items are then hidden from customers. */
+window.DETAILS = {
+  draft: true,
+
+  hours: "",        // e.g. "Monday to Saturday, 9 am to 6 pm"
+  areas: "",        // e.g. "Manjeri, Malappuram and Perinthalmanna"
+  since: "",        // year, e.g. "2012"
+  instagram: "",    // full link
+  facebook: "",     // full link
+
+  workshop: "",     // e.g. "We make your work in our own workshop in Manjeri."
+  drawings: "",     // e.g. "We can work from your architect's drawings."
+  warranty: "",     // e.g. "1 year warranty on welding and fitting."
+
+  timeTaken: "",    // How long does the work take?
+  materials: "",    // Which materials do you use?
+  visitFree: "",    // Is the site visit free?
+
+  mapEmbed: "",     // Google Maps > Share > Embed a map: paste only the link inside src="..."
+
+  photos: {
+    logo: "", hero: "", about: "",
+    stairs: "", railing: "", gate: "", roof: "", porch: "", shutter: "", solar: "", custom: ""
+  },
+
+  // Finished work. group must be: "Home renovation", "New house" or "Shops and buildings"
+  // { photo: "images/work1.jpg", group: "New house", type: "Main gate", place: "Manjeri", material: "Mild steel" },
+  work: [],
+
+  // Same place, same angle: { before: "images/before.jpg", after: "images/after.jpg", caption: "Balcony railing, Manjeri" }
+  beforeAfter: null,
+
+  // Real reviews only: { text: "...", name: "...", place: "..." }
+  reviews: []
+};
