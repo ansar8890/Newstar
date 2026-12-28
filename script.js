@@ -84,10 +84,11 @@
 
   /* Designs: tap a service picture to see them one by one */
   const V = $('view'), slides = $('v-slides');
-  let list = [], at = 0, service = '';
+  let list = [], at = 0, service = '', settle;
   const calm = matchMedia('(prefers-reduced-motion:reduce)');
   function say() { $('v-name').textContent = list[at].name; $('v-count').textContent = `${at + 1} of ${list.length}`; }
   function go(i, jump) {
+    clearTimeout(settle); // a late scroll check must not undo this tap
     at = (i + list.length) % list.length; say();
     slides.scrollTo({ left: at * slides.clientWidth, behavior: jump || calm.matches ? 'instant' : 'smooth' });
   }
@@ -104,7 +105,6 @@
     b.type = 'button'; b.append(el('span', `See ${ds.length} designs`)); b.setAttribute('aria-label', `See ${ds.length} ${title.toLowerCase()} designs`);
     b.onclick = () => view(key, title); box.append(b);
   }
-  let settle;
   slides.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(() => { if (!V.open) return; const i = Math.round(slides.scrollLeft / slides.clientWidth); if (i !== at && list[i]) { at = i; say(); } }, 120); });
   addEventListener('resize', () => V.open && go(at, true));
   $('v-prev').onclick = () => go(at - 1); $('v-next').onclick = () => go(at + 1);

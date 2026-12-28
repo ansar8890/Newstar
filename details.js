@@ -38,7 +38,7 @@ window.DETAILS = {
   },
 
   // More designs for a service. Tapping that service's picture opens them one by one.
-  // Use the same short names as in "photos" above, for example  solar: [ { photo: "...", name: "..." } ]
+  // Use the same short names as in "photos" above, for example  gate: [ { photo: "...", name: "..." } ]
   designs: {
     stairs: [
       { photo: "images/example-stairs.webp", name: "Outside stairs with side rails" },
@@ -77,7 +77,35 @@ window.DETAILS = {
       { photo: "images/example-porch-flat.webp", name: "Flat roof with wood finish ceiling" },
       { photo: "images/example-porch-curved.webp", name: "Curved roof" },
       { photo: "images/example-porch-sloped.webp", name: "Sloped sheet roof for two cars" },
-      { photo: "images/example-porch-slatted.webp", name: "Slatted roof" }
+      { photo: "images/example-porch-slatted.webp", name: "Slatted roof" },
+      { photo: "images/example-porch-truss.webp", name: "Sloped truss roof" },
+      { photo: "images/example-porch-glass.webp", name: "Clear glass roof" },
+      { photo: "images/example-porch-wood.webp", name: "Wood finish ceiling with lights" },
+      { photo: "images/example-porch-arch.webp", name: "Curved roof with branched posts" },
+      { photo: "images/example-porch-screen.webp", name: "Slatted side walls" }
+    ],
+    shutter: [
+      { photo: "images/example-shutter.webp", name: "Shop shutters" },
+      { photo: "images/example-shutter-solid.webp", name: "Closed shutter for a shed" },
+      { photo: "images/example-shutter-slots.webp", name: "See-through shop shutter" },
+      { photo: "images/example-shutter-open.webp", name: "Open bar shop shutter" },
+      { photo: "images/example-shutter-garage.webp", name: "Garage shutter for a home" },
+      { photo: "images/example-shutter-brick.webp", name: "Brick pattern grille" }
+    ],
+    solar: [
+      { photo: "images/example-solar-raised.webp", name: "Raised frame on a flat roof" },
+      { photo: "images/example-solar-parking.webp", name: "Solar roof for parking" },
+      { photo: "images/example-solar-low.webp", name: "Low frame on a flat roof" },
+      { photo: "images/example-solar-ground.webp", name: "Frame on open ground" },
+      { photo: "images/example-solar-terrace.webp", name: "Solar roof over a terrace" },
+      { photo: "images/example-solar.webp", name: "High frame on a terrace" }
+    ],
+    custom: [
+      { photo: "images/example-custom-nameplate.webp", name: "Name plate with lights" },
+      { photo: "images/example-custom-shelves.webp", name: "Metal and wood shelves" },
+      { photo: "images/example-custom-wall.webp", name: "Cut pattern wall panels" },
+      { photo: "images/example-custom-table.webp", name: "Dining table with metal legs" },
+      { photo: "images/example-custom-screen.webp", name: "Room divider screen" }
     ]
   },
 
